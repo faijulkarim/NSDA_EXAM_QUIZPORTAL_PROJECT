@@ -1,0 +1,23 @@
+{% extends 'quiz/base.html' %}
+{% block content %}
+<h1>Available quizzes</h1>
+<p class="muted">Hello, {{ user.participant.name }}. Select a quiz to begin.</p>
+{% for quiz in quizzes %}
+<article class="card">
+    <h2>{{ quiz.title }}</h2>
+    <p>{{ quiz.description|default:"No description provided." }}</p>
+    <p class="muted">{{ quiz.question_count }} question{{ quiz.question_count|pluralize }}</p>
+    {% if quiz.id in attempted_ids %}
+    <a href="{% url 'result' quiz.id %}" role="button" class="secondary">View result</a>
+    {% elif quiz.question_count %}
+    <a href="{% url 'take_quiz' quiz.id %}" role="button">Start quiz</a>
+    {% else %}
+    <small>Questions will be added soon.</small>
+    {% endif %}
+</article>
+{% empty %}
+<article class="card">
+    <p>No quizzes are active yet. Please check back later.</p>
+</article>
+{% endfor %}
+{% endblock %}

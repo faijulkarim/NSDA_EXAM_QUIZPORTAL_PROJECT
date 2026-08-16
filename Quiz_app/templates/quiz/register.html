@@ -1,0 +1,20 @@
+{% extends 'quiz/base.html' %}
+{% block title %}Register | Quiz Portal{% endblock %}
+{% block content %}
+<article class="card" style="max-width:580px;margin:auto">
+    <h1>Create participant account</h1>
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+        <label>
+            {{ field.label }}{{ field }}
+            {% for error in field.errors %}
+            <small style="color:#b42318">{{ error }}</small>
+            {% endfor %}</label>
+            {% endfor %}
+            <button type="submit">Register</button>
+        </form>
+        <p>Already registered? <a href="{% url 'login' %}">Login</a>.</p>
+</article>
+{% endblock %}
+

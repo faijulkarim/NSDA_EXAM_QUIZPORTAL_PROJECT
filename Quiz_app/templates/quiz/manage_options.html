@@ -1,0 +1,87 @@
+{% extends 'quiz/base.html' %}
+{% block title %}Options | Quiz Portal{% endblock %}
+{% block content %}
+
+<p>
+    <a href="{% url 'manage_questions' question.quiz.id %}">
+        ← Questions
+    </a>
+</p> 
+
+<h1>Answer options</h1> 
+
+<article class="card"> 
+
+    <h2>{{ question.question }}</h2> 
+
+    {% if options|length < 2 %}
+
+    <form method="post"> 
+        {% csrf_token %} 
+
+        {% for field in form %} 
+
+        <label>
+            {{ field.label }}
+            {{ field }}
+        </label> 
+
+        {% endfor %} 
+         
+        <button type="submit">
+            Add option
+        </button> 
+
+    </form>
+
+    {% else %}
+
+    <p style="color:#067647; font-weight:600;">
+        ✓ This question already has 2 options.
+    </p>
+
+    {% endif %}
+
+</article> 
+
+
+<article class="card"> 
+
+    <h2>Current options</h2> 
+
+    <ol> 
+
+        {% for option in options %} 
+
+        <li> 
+
+            {{ option.option }}  
+
+            {% if option.is_correct %} 
+
+            <strong style="color:#067647">
+                ✓ Correct answer
+            </strong> 
+
+            {% endif %}
+
+            <a
+                href="{% url 'delete_option' option.id %}"
+                style="margin-left:15px; color:#b42318;"
+            >
+                Delete
+            </a>
+
+        </li> 
+
+        {% empty %} 
+
+        <li>No options added yet.</li> 
+
+        {% endfor %} 
+
+    </ol> 
+
+</article> 
+
+{% endblock %}

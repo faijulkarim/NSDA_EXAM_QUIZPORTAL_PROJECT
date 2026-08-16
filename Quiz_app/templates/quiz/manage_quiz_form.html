@@ -1,0 +1,28 @@
+{% extends 'quiz/base.html' %}
+{% block title %}
+{% if quiz %}Edit{% else %}Create{% endif %} Quiz | Quiz Portal{% endblock %}
+{% block content %}
+<article class="card" style="max-width:700px">
+    <h1>
+        {% if quiz %}
+        Edit quiz
+        {% else %}
+        Create a quiz
+        {% endif %}
+    </h1>
+    <form method="post" action="">
+        {% csrf_token %}
+        {% for field in form %}
+        <label> {{ field.label }}{{ field }}
+            {% for error in field.errors %}
+            <small style="color:#b42318">{{ error }}</small>
+            {% endfor %}
+        </label>
+        {% endfor %}
+        <div class="actions">
+            <button type="submit">Save quiz</button>
+            <a href="{% url 'manage_quizzes' %}" role="button" class="secondary">Cancel</a>
+        </div>
+    </form>
+</article>
+{% endblock %}

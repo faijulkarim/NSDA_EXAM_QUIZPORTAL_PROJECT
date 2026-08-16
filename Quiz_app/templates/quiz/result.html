@@ -1,0 +1,34 @@
+{% extends 'quiz/base.html' %}
+{% block title %}Result | Quiz Portal{% endblock %}
+{% block content %}
+<article class="card">
+    <h1>{{ quiz.title }} — Result</h1>
+    <h2>{{ attempt.score }} / {{ attempt.total_questions }}</h2>
+    <p class="muted">Your current position: <strong>#{{ rank }}</strong></p>
+    <a href="{% url 'dashboard' %}" role="button">Back to dashboard</a>
+</article>
+<article class="card">
+    <h2>Leaderboard</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Position</th>
+                <th>Participant</th>
+                <th>Score</th></tr>
+            </thead>
+                <tbody>
+                    {% for item in leaderboard %}
+                    <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ item.participant.name }}</td>
+                    <td>{{ item.score }}/{{ item.total_questions }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3">No attempts yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+    </table>
+</article>
+{% endblock %}

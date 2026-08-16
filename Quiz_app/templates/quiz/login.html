@@ -1,0 +1,18 @@
+{% extends 'quiz/base.html' %}
+{% block title %}Login | Quiz Portal{% endblock %}
+{% block content %}
+<article class="card" style="max-width:520px;margin:auto">
+    <h1>Welcome back</h1>
+    <p class="muted">Sign in with your username or email address.</p>
+    {% if error %}
+    <p style="color:#b42318">{{ error }}</p>
+    {% endif %}
+    <form method="post">
+        {% csrf_token %}
+        <label>Username or email<input name="identifier" required autofocus></label>
+        <label>Password<input type="password" name="password" required></label>
+        <button type="submit">Login</button>
+    </form>
+    <p>New participant? <a href="{% url 'register' %}">Create an account</a>.</p>
+</article>
+{% endblock %}

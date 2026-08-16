@@ -1,0 +1,24 @@
+{% extends 'quiz/base.html' %}
+{% block title %}{{ quiz.title }} | Quiz Portal{% endblock %}
+{% block content %}
+<h1>{{ quiz.title }}</h1>
+<p class="muted">Questions and options are displayed in a random order. Submit once you have answered.</p>
+<form method="post" action="{% url 'submit_quiz' quiz.id %}">
+    {% csrf_token %}
+    {% for question in questions %}
+    <article class="card">
+        <strong>{{ forloop.counter }}. {{ question.question }}</strong>
+        {% for option in question.shuffled_options %}
+        <label>
+            <input type="radio" name="question_{{ question.id }}" value="{{ option.id }}"> {{ option.option }}
+        </label>
+        {% empty %}
+        <small>No options are configured for this question.</small>
+        {% endfor %}
+    </article>
+    {% empty %}
+    <article class="card">This quiz has no questions.</article>
+    {% endfor %}
+    <button type="submit">Submit quiz</button>
+</form>
+{% endblock %}

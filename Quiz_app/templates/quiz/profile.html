@@ -1,0 +1,21 @@
+{% extends 'quiz/base.html' %}
+{% block title %}
+Participant Profile | Quiz Portal
+{% endblock %}
+{% block content %}
+<article class="card" style="max-width:650px;margin:auto">
+    <h1>Participant information</h1>
+    <p class="muted">Complete your profile before taking a quiz.</p>
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+        <label>{{ field.label }}{{ field }}
+            {% for error in field.errors %}
+            <small style="color:#b42318">{{ error }}</small>
+            {% endfor %}
+        </label>
+        {% endfor %}
+        <button type="submit">Save profile</button>
+    </form>
+</article>
+{% endblock %}
